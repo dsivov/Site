@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dima (Dan) Sivov — Independent Researcher &amp; Consultant</title>
+  <meta name="description" content="Dima (Dan) Sivov — independent applied-AI researcher and consultant. Distributed systems, information retrieval, RAG, and agentic AI. Papers, open-source projects, and consulting." />
+  <meta name="author" content="Dima (Dan) Sivov" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dima (Dan) Sivov — Independent Researcher &amp; Consultant" />
+  <meta property="og:description" content="Applied-AI researcher and consultant. Distributed systems, information retrieval, RAG, and agentic AI." />
+  <meta property="og:url" content="https://dsivov.github.io/Site/" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Ctext x='50' y='68' font-size='56' font-family='system-ui,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EDS%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #fbfbfd;
+      --bg-soft: #f2f2f6;
+      --card: #ffffff;
+      --border: #e6e6ee;
+      --text: #16161d;
+      --text-soft: #55555f;
+      --text-faint: #86868f;
+      --accent: #4f46e5;
+      --accent-soft: #eef0ff;
+      --shadow: 0 1px 2px rgba(20,20,40,.04), 0 8px 24px rgba(20,20,40,.05);
+      --radius: 16px;
+      --maxw: 1080px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0c11;
+        --bg-soft: #131320;
+        --card: #15151f;
+        --border: #262636;
+        --text: #f2f2f7;
+        --text-soft: #b6b6c4;
+        --text-faint: #7c7c8c;
+        --accent: #8b87ff;
+        --accent-soft: #1c1b34;
+        --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
+      }
+    }
+    :root[data-theme="light"] {
+      --bg: #fbfbfd; --bg-soft: #f2f2f6; --card: #ffffff; --border: #e6e6ee;
+      --text: #16161d; --text-soft: #55555f; --text-faint: #86868f;
+      --accent: #4f46e5; --accent-soft: #eef0ff;
+      --shadow: 0 1px 2px rgba(20,20,40,.04), 0 8px 24px rgba(20,20,40,.05);
+    }
+    :root[data-theme="dark"] {
+      --bg: #0c0c11; --bg-soft: #131320; --card: #15151f; --border: #262636;
+      --text: #f2f2f7; --text-soft: #b6b6c4; --text-faint: #7c7c8c;
+      --accent: #8b87ff; --accent-soft: #1c1b34;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", sans-serif;
+      line-height: 1.6;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Nav ---------- */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { font-weight: 700; letter-spacing: -.01em; font-size: 16px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .nav-links a { color: var(--text-soft); font-size: 14.5px; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    #themeToggle {
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
+      width: 34px; height: 34px; border-radius: 9px; cursor: pointer; font-size: 15px;
+      display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+    }
+    #themeToggle:hover { border-color: var(--accent); }
+    @media (max-width: 720px) { .nav-links a:not(.cta) { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 92px 0 64px; }
+    .eyebrow {
+      display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--accent);
+      background: var(--accent-soft); padding: 6px 12px; border-radius: 999px; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.04; letter-spacing: -.03em;
+      margin: 0 0 18px; font-weight: 800;
+    }
+    .hero .lede { font-size: clamp(1.05rem, 2.2vw, 1.32rem); color: var(--text-soft); max-width: 44ch; margin: 0 0 30px; }
+    .hero .lede strong { color: var(--text); font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px;
+      padding: 11px 20px; border-radius: 11px; border: 1px solid var(--border); cursor: pointer;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.primary:hover { filter: brightness(1.06); }
+    .btn.ghost { background: var(--card); color: var(--text); }
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 58px 0; border-top: 1px solid var(--border); }
+    .sec-head { margin-bottom: 34px; }
+    .sec-head h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); letter-spacing: -.02em; margin: 0 0 8px; font-weight: 750; }
+    .sec-head p { color: var(--text-soft); margin: 0; max-width: 62ch; }
+    .kicker { font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+
+    .prose { max-width: 68ch; color: var(--text-soft); }
+    .prose p { margin: 0 0 18px; }
+    .prose strong { color: var(--text); font-weight: 600; }
+
+    /* ---------- Project cards ---------- */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px 26px 22px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+    .card .tag { font-size: 12.5px; font-weight: 600; color: var(--accent); letter-spacing: .02em; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 4px; font-size: 1.28rem; letter-spacing: -.01em; }
+    .card .sub { color: var(--text-faint); font-size: 14px; margin: 0 0 14px; font-style: italic; }
+    .card p { color: var(--text-soft); margin: 0 0 18px; font-size: 15.5px; }
+    .card .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 13.5px; font-weight: 600; padding: 7px 13px; border-radius: 9px;
+      border: 1px solid var(--border); color: var(--text); background: var(--bg-soft);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .chip.solid { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .chip.solid:hover { color: #fff; filter: brightness(1.06); }
+
+    /* ---------- Publications ---------- */
+    .pub { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .pub:last-child { border-bottom: none; }
+    .pub .yr { flex: 0 0 62px; color: var(--text-faint); font-variant-numeric: tabular-nums; font-size: 14.5px; font-weight: 600; padding-top: 1px; }
+    .pub .body { flex: 1; }
+    .pub .body .t { font-weight: 600; color: var(--text); display: block; margin-bottom: 3px; }
+    .pub .body a.t:hover { color: var(--accent); }
+    .pub .body .v { color: var(--text-soft); font-size: 14.5px; }
+    .pub .badge { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; margin-left: 8px; vertical-align: middle; }
+
+    /* ---------- Experience ---------- */
+    .xp { display: grid; grid-template-columns: 170px 1fr; gap: 4px 28px; }
+    @media (max-width: 640px) { .xp { grid-template-columns: 1fr; } }
+    .xp .row { display: contents; }
+    .xp .when { color: var(--text-faint); font-size: 14.5px; font-weight: 600; padding: 16px 0 0; font-variant-numeric: tabular-nums; }
+    .xp .what { padding: 16px 0; border-top: 1px solid var(--border); }
+    .xp .what h4 { margin: 0 0 3px; font-size: 1.05rem; }
+    .xp .what .org { color: var(--accent); font-weight: 600; }
+    .xp .what p { margin: 6px 0 0; color: var(--text-soft); font-size: 15px; }
+    @media (max-width: 640px) { .xp .when { padding-top: 16px; border-top: 1px solid var(--border); } .xp .what { border-top: none; padding-top: 2px; } }
+
+    .oss-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(2,1fr); gap: 12px 24px; }
+    @media (max-width: 640px){ .oss-list { grid-template-columns: 1fr; } }
+    .oss-list li { color: var(--text-soft); font-size: 15px; padding-left: 18px; position: relative; }
+    .oss-list li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .oss-list li strong { color: var(--text); }
+
+    /* ---------- Contact ---------- */
+    .contact-card {
+      background: linear-gradient(135deg, var(--accent-soft), var(--card));
+      border: 1px solid var(--border); border-radius: 20px; padding: 42px 36px; text-align: center;
+    }
+    .contact-card h2 { margin: 0 0 10px; font-size: clamp(1.5rem,4vw,2.2rem); letter-spacing: -.02em; }
+    .contact-card p { color: var(--text-soft); margin: 0 auto 26px; max-width: 48ch; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    footer { padding: 40px 0 60px; color: var(--text-faint); font-size: 14px; text-align: center; border-top: 1px solid var(--border); }
+    footer a { color: var(--text-soft); }
+
+    .icon { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">Dima <span>·</span> Sivov</div>
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#background">Background</a>
+        <a href="#contact" class="cta">Contact</a>
+        <button id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- HERO -->
+    <section class="hero" style="border-top:none;">
+      <span class="eyebrow">Independent Researcher &amp; Consultant</span>
+      <h1>Dima&nbsp;(Dan)<br />Sivov</h1>
+      <p class="lede">
+        I take ideas from concept to validated prototype — fast — across
+        <strong>information retrieval</strong>, <strong>RAG</strong>, and
+        <strong>agentic&nbsp;AI</strong>, and consult with teams turning research into shipped systems.
+      </p>
+      <div class="actions">
+        <a href="#work" class="btn primary">See selected work</a>
+        <a href="#contact" class="btn ghost">Work with me</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="kicker">About</div>
+      <div class="prose">
+        <p>
+          I'm an applied-AI researcher and software architect working independently on the hard middle
+          of intelligent systems: how to <strong>retrieve the right context</strong>, <strong>reason over
+          it defensibly</strong>, and <strong>act on it in real time</strong>. My work spans distributed
+          systems and databases, semantic search and information retrieval, visual language models, and
+          agentic architectures.
+        </p>
+        <p>
+          Over two decades I've carried ideas from prototype through to production systems and peer-reviewed
+          publication — with contributions to <strong>openGauss</strong>, <strong>OpenStack</strong>, and
+          <strong>RAMCloud</strong>, and papers at venues including VLDB and ECIR. Today I split my time
+          between <strong>independent research</strong> and <strong>consulting</strong> for teams and
+          startups on system design, applied AI, and technology strategy.
+        </p>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section id="work">
+      <div class="sec-head">
+        <div class="kicker">Selected Work</div>
+        <h2>Open-source research projects</h2>
+        <p>Each of these started as a research question and became a working, source-traceable system. Read the write-up or dive into the code.</p>
+      </div>
+
+      <div class="grid">
+
+        <article class="card">
+          <div class="tag">Real-time agents · voice</div>
+          <h3>MCPlanner</h3>
+          <p class="sub">Supervising the fast mouth — a slow brain for a fast agent</p>
+          <p>
+            A two-system architecture that hides external-data latency in real-time voice agents: a fast
+            agent on the critical path, a slow supervisor planning in the background, and a speculatively
+            populated <em>pool cache</em> with an LLM-free reranker. Prefetching hid 95.5% of latency;
+            simple historical counts beat MCTS at predicting the next action.
+          </p>
+          <div class="links">
+            <a class="chip solid" href="https://dsivov.github.io/MCPlanner/blog/2026-06-04-supervising-the-fast-mouth.html">Read the story →</a>
+            <a class="chip" href="https://github.com/dsivov/MCPlanner">Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag">Knowledge graphs · RAG</div>
+          <h3>Context Graph</h3>
+          <p class="sub">The fourth element — decisions, not just facts</p>
+          <p>
+            Extends graph-RAG with a fourth dimension on every edge: a <em>RelationContext</em> capturing
+            why a decision was made, who approved it, through what channel, and when it expires. Turns a
+            system of record into a system of <em>decision</em> — so agents can answer
+            "which pricing exceptions approved via Slack are still valid today?"
+          </p>
+          <div class="links">
+            <a class="chip solid" href="https://dsivov.github.io/Context_Graph/BLOG_THE_FOURTH_ELEMENT.html">Read the story →</a>
+            <a class="chip" href="https://github.com/dsivov/Context_Graph">Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag">OSINT · knowledge graphs</div>
+          <h3>investigator</h3>
+          <p class="sub">The hidden thread — the actor who connects two stories</p>
+          <p>
+            An OSINT pipeline that turns a news corpus into a scored, fully source-traceable knowledge
+            graph. It extracts actors and events, merges the evidence, and surfaces <em>bridges</em>,
+            <em>brokers</em>, and corroborated leads — compressing 449 articles into a 57-node map in
+            ~50 minutes, every claim traceable to its URL.
+          </p>
+          <div class="links">
+            <a class="chip solid" href="https://dsivov.github.io/investigator/THE_HIDDEN_THREAD.html">Read the story →</a>
+            <a class="chip" href="https://github.com/dsivov/investigator">Code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="tag">Evaluation · agents</div>
+          <h3>Strategist</h3>
+          <p class="sub">Sales Strategist Benchmark — grading persuasion without an answer key</p>
+          <p>
+            An open evaluation framework for goal-oriented conversation agents. Instead of grading against
+            fixed answers, it runs A/B "matches" grounded in Cialdini's principles, against a
+            diversity-stratified benchmark and a calibrated customer simulator — comparative testing for
+            dialogue where exam-style scoring fails.
+          </p>
+          <div class="links">
+            <a class="chip solid" href="https://dsivov.github.io/Strategist/">View project →</a>
+            <a class="chip" href="https://github.com/dsivov/Strategist">Code</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <div class="sec-head">
+        <div class="kicker">Research</div>
+        <h2>Publications &amp; papers</h2>
+        <p>Peer-reviewed and independent research in information retrieval, neuro-symbolic methods, real-time agents, and in-memory databases.</p>
+      </div>
+
+      <div class="pubs">
+        <div class="pub">
+          <div class="yr">2026</div>
+          <div class="body">
+            <a class="t" href="https://dsivov.github.io/MCPlanner/blog/2026-06-04-supervising-the-fast-mouth.html">Speculative Context: A Pool-Based Cache for SOP-Constrained Voice Agents<span class="badge">Independent</span></a>
+            <span class="v">Sole author, 2026 — a two-system architecture that hides external-data latency in real-time voice agents.</span>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="yr">2026</div>
+          <div class="body">
+            <a class="t" href="https://www.google.com/search?q=Few-Shot+Text-to-Image+Retrieval+New+Benchmarking+Dataset+and+Optimization+Methods+arXiv">Few-Shot Text-to-Image Retrieval: New Benchmarking Dataset and Optimization Methods<span class="badge">arXiv</span></a>
+            <span class="v">arXiv, 2026</span>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="yr">2026</div>
+          <div class="body">
+            <a class="t" href="https://www.google.com/search?q=NSFL+Post-Training+Neuro-Symbolic+Fuzzy+Logic+Framework+Boolean+Operators+Neural+Embeddings+arXiv">NSFL: A Post-Training Neuro-Symbolic Fuzzy Logic Framework for Boolean Operators in Neural Embeddings<span class="badge">arXiv</span></a>
+            <span class="v">arXiv, 2026</span>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="yr">2024</div>
+          <div class="body">
+            <a class="t" href="https://www.google.com/search?q=Does+the+Performance+of+Text-to-Image+Retrieval+Models+Generalize+Beyond+Captions-as-a-Query+ECIR+2024">Does the Performance of Text-to-Image Retrieval Models Generalize Beyond Captions-as-a-Query?<span class="badge">ECIR</span></a>
+            <span class="v">ECIR 2024</span>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="yr">2017</div>
+          <div class="body">
+            <a class="t" href="https://www.google.com/search?q=Fiber-based+architecture+for+NFV+cloud+databases+VLDB+2017">Fiber-based architecture for NFV cloud databases<span class="badge">VLDB</span></a>
+            <span class="v">Proc. VLDB Endowment, 2017</span>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="yr">—</div>
+          <div class="body">
+            <a class="t" href="https://www.google.com/search?q=Industrial-strength+OLTP+using+main+memory+and+many+cores">Industrial-strength OLTP using main memory and many cores</a>
+            <span class="v">In-memory OLTP engine research</span>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:26px;">
+        <a class="btn ghost" href="https://dl.acm.org/action/doSearch?AllField=Sivov" style="font-size:14px;padding:9px 16px;">Full list on ACM Digital Library →</a>
+      </p>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section id="background">
+      <div class="sec-head">
+        <div class="kicker">Background</div>
+        <h2>Experience</h2>
+        <p>Three decades building distributed systems, databases, and applied-AI prototypes — and leading the teams that ship them.</p>
+      </div>
+
+      <div class="xp">
+        <div class="row">
+          <div class="when">Ongoing</div>
+          <div class="what">
+            <h4>Independent Consultant &amp; Researcher</h4>
+            <div class="org">Self-directed</div>
+            <p>Software architecture, system design, and technology strategy for startups; independent applied-AI research across retrieval, RAG, and agentic systems.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2013 – Present</div>
+          <div class="what">
+            <h4>Principal Engineer &amp; Researcher</h4>
+            <div class="org">Toga Networks (Huawei)</div>
+            <p>Applied research in IR, semantic search, and large-scale visual deep-understanding; architecting distributed database and networking components adopted into Huawei platforms; prototyping RAG, agentic, and visual-language systems and leading them into product.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2010 – 2013</div>
+          <div class="what">
+            <h4>Team Leader — Event-Driven Monitoring &amp; Management</h4>
+            <div class="org">BetterPlace</div>
+            <p>Led the team designing and building event-driven monitoring and management systems for a large electric-vehicle charging network.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2002 – 2010</div>
+          <div class="what">
+            <h4>R&amp;D Manager · Project Manager · System Engineer</h4>
+            <div class="org">Matrix (Technology Division)</div>
+            <p>Led R&amp;D teams and end-to-end delivery of enterprise software projects across multiple clients.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">1995 – 2002</div>
+          <div class="what">
+            <h4>Systems &amp; Infrastructure Software</h4>
+            <div class="org">Intel (IDC) · Philips Medical Systems (Elscint / Picker)</div>
+            <p>Unix infrastructure software at Intel's Israel Development Center; system integration and connectivity in medical imaging.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;">
+        <div class="kicker">Open-source contributions</div>
+        <ul class="oss-list">
+          <li><strong>openGauss</strong> — architect for Memory-Optimized Tables (MOT)</li>
+          <li><strong>OpenStack</strong> — database support for Open vSwitch</li>
+          <li><strong>RAMCloud</strong> — DPDK network support</li>
+          <li><strong>Context Graph · investigator · Strategist · MCPlanner</strong> — sole author</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:40px;">
+        <div class="kicker">Education</div>
+        <ul class="oss-list">
+          <li><strong>University of Haifa</strong> — Mathematics &amp; Computer Science</li>
+          <li><strong>Moscow University of Communications</strong> — Television &amp; Broadcasting</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="border-top:none;">
+      <div class="contact-card">
+        <h2>Let's work together</h2>
+        <p>Available for consulting and research collaboration on applied AI, retrieval and RAG, agentic systems, and distributed-systems architecture.</p>
+        <div class="contact-links">
+          <a class="btn primary" href="mailto:dsivov@gmail.com">Email me</a>
+          <a class="btn ghost" href="https://github.com/dsivov">GitHub</a>
+          <a class="btn ghost" href="tel:+972528684276">+972&nbsp;52-868-4276</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Dima (Dan) Sivov · Katzir, Israel · Independent Researcher &amp; Consultant<br />
+      <a href="mailto:dsivov@gmail.com">dsivov@gmail.com</a> · <a href="https://github.com/dsivov">github.com/dsivov</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      if (saved) root.setAttribute('data-theme', saved);
+      var btn = document.getElementById('themeToggle');
+      btn.addEventListener('click', function () {
+        var cur = root.getAttribute('data-theme');
+        if (!cur) {
+          cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        var next = cur === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
